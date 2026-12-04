@@ -19,4 +19,10 @@
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.35.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\Auth\Exceptions\" />
+    <Folder Include="Features\Auth\Queries\" />
+    <Folder Include="Features\Auth\Rules\" />
+  </ItemGroup>
+
 </Project>
