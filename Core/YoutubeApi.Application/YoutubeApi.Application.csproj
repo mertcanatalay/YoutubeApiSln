@@ -23,6 +23,7 @@
     <Folder Include="Features\Auth\Exceptions\" />
     <Folder Include="Features\Auth\Queries\" />
     <Folder Include="Features\Auth\Rules\" />
+    <Folder Include="Features\Brands\Queries\" />
   </ItemGroup>
 
 </Project>
