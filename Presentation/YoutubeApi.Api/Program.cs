@@ -1,3 +1,4 @@
+using Microsoft.OpenApi.Models;
 using YoutubeApi.Application;
 using YoutubeApi.Application.Exceptions;
 using YoutubeApi.Infrastructure;
@@ -22,6 +23,39 @@ builder.Services.AddPersistence(builder.Configuration);// AddPersistence metodu 
 builder.Services.AddInfrastructure(builder.Configuration);// AddInfrastructure metodu çağırıldı
 builder.Services.AddApplication();// AddApplication metodu çağırıldı
 builder.Services.AddCustomMapper();// AddCustomMapper metodu çağırıldı
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "YoutubeApi",
+        Version = "v1",
+        Description = "YoutubeApi swagger documentation",
+    });
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "JWT Authorization header using" + " the Bearer scheme. \r\n\r\n Enter 'Bearer' [space] and then your token in the text input below."
+    });
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement()
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+
+});// AddSwaggerGen metodu çağırıldı
 
 var app = builder.Build();
 
